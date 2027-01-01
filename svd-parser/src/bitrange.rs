@@ -18,9 +18,9 @@ impl Parse for BitRange {
     fn parse(tree: &Node, _config: &Self::Config) -> Result<Self, Self::Error> {
         let (end, start, range_type): (u32, u32, BitRangeType) =
             if let Some(range) = tree.get_child("bitRange") {
-                let text = range.text().ok_or_else(|| {
-                    SVDError::InvalidBitRange(InvalidBitRange::Empty).at(tree.id())
-                })?;
+                let text = range
+                    .get_text()
+                    .map_err(|_| SVDError::InvalidBitRange(InvalidBitRange::Empty).at(tree.id()))?;
                 if !text.starts_with('[') {
                     return Err(SVDError::InvalidBitRange(InvalidBitRange::Syntax).at(tree.id()));
                     // TODO: Maybe have a MissingOpen/MissingClosing variant
@@ -93,4 +93,19 @@ impl Parse for BitRange {
             range_type,
         })
     }
+}
+
+#[test]
+fn test_trim_bit_range() {
+    let parse = |xml: &str| {
+        let doc = roxmltree::Document::parse(xml).unwrap();
+        BitRange::parse(&doc.root_element(), &Config::default())
+    };
+    let expected = parse("<field><bitRange>[15:0]</bitRange></field>").unwrap();
+    assert_eq!((expected.offset, expected.width), (0, 16));
+    assert_eq!(
+        parse("<field><bitRange>  [15:0]\n</bitRange></field>").unwrap(),
+        expected
+    );
+    assert!(parse("<field><bitRange> </bitRange></field>").is_err());
 }
