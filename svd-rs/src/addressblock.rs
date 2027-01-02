@@ -44,12 +44,9 @@ impl Default for AddressBlockUsage {
 impl AddressBlockUsage {
     /// Parse a string into an [`AddressBlockUsage`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "registers" => Some(Self::Registers),
-            "buffer" => Some(Self::Buffer),
-            "reserved" => Some(Self::Reserved),
-            _ => None,
-        }
+        [Self::Registers, Self::Buffer, Self::Reserved]
+            .into_iter()
+            .find(|usage| usage.as_str() == s)
     }
 
     /// Convert this [`AddressBlockUsage`] into a static string.

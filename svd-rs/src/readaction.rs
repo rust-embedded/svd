@@ -28,14 +28,9 @@ impl Default for ReadAction {
 impl ReadAction {
     /// Parse a string into an [`ReadAction`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        use self::ReadAction::*;
-        match s {
-            "clear" => Some(Clear),
-            "set" => Some(Set),
-            "modify" => Some(Modify),
-            "modifyExternal" => Some(ModifyExternal),
-            _ => None,
-        }
+        [Self::Clear, Self::Set, Self::Modify, Self::ModifyExternal]
+            .into_iter()
+            .find(|action| action.as_str() == s)
     }
 
     /// Convert this [`ReadAction`] into a static string.

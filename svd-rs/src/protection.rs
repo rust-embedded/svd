@@ -28,12 +28,9 @@ impl Default for Protection {
 impl Protection {
     /// Parse a string into an [`Protection`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "s" => Some(Self::Secure),
-            "n" => Some(Self::NonSecure),
-            "p" => Some(Self::Privileged),
-            _ => None,
-        }
+        [Self::Secure, Self::NonSecure, Self::Privileged]
+            .into_iter()
+            .find(|protection| protection.as_str() == s)
     }
 
     /// Convert this [`Protection`] into a static string.

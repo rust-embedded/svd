@@ -44,19 +44,19 @@ impl Default for ModifiedWriteValues {
 impl ModifiedWriteValues {
     /// Parse a string into an [`ModifiedWriteValues`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        use self::ModifiedWriteValues::*;
-        match s {
-            "oneToClear" => Some(OneToClear),
-            "oneToSet" => Some(OneToSet),
-            "oneToToggle" => Some(OneToToggle),
-            "zeroToClear" => Some(ZeroToClear),
-            "zeroToSet" => Some(ZeroToSet),
-            "zeroToToggle" => Some(ZeroToToggle),
-            "clear" => Some(Clear),
-            "set" => Some(Set),
-            "modify" => Some(Modify),
-            _ => None,
-        }
+        [
+            Self::OneToClear,
+            Self::OneToSet,
+            Self::OneToToggle,
+            Self::ZeroToClear,
+            Self::ZeroToSet,
+            Self::ZeroToToggle,
+            Self::Clear,
+            Self::Set,
+            Self::Modify,
+        ]
+        .into_iter()
+        .find(|values| values.as_str() == s)
     }
 
     /// Convert this [`ModifiedWriteValues`] into a static string.

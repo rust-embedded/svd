@@ -24,12 +24,9 @@ impl Default for Usage {
 impl Usage {
     /// Parse a string into an [`Usage`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "read" => Some(Self::Read),
-            "write" => Some(Self::Write),
-            "read-write" => Some(Self::ReadWrite),
-            _ => None,
-        }
+        [Self::Read, Self::Write, Self::ReadWrite]
+            .into_iter()
+            .find(|usage| usage.as_str() == s)
     }
 
     /// Convert this [`Usage`] into a static string.

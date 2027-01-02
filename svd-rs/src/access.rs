@@ -48,14 +48,15 @@ impl Default for Access {
 impl Access {
     /// Parse a string into an [`Access`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "read-only" => Some(Self::ReadOnly),
-            "read-write" => Some(Self::ReadWrite),
-            "read-writeOnce" => Some(Self::ReadWriteOnce),
-            "write-only" => Some(Self::WriteOnly),
-            "writeOnce" => Some(Self::WriteOnce),
-            _ => None,
-        }
+        [
+            Self::ReadOnly,
+            Self::ReadWrite,
+            Self::ReadWriteOnce,
+            Self::WriteOnce,
+            Self::WriteOnly,
+        ]
+        .into_iter()
+        .find(|access| access.as_str() == s)
     }
 
     /// Convert this [`Access`] into a static string.

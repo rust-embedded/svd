@@ -25,13 +25,9 @@ impl Default for Endian {
 impl Endian {
     /// Parse a string into an [Endian] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "little" => Some(Self::Little),
-            "big" => Some(Self::Big),
-            "selectable" => Some(Self::Selectable),
-            "other" => Some(Self::Other),
-            _ => None,
-        }
+        [Self::Little, Self::Big, Self::Selectable, Self::Other]
+            .into_iter()
+            .find(|endian| endian.as_str() == s)
     }
 
     /// Convert this [`Endian`] into a static string.
