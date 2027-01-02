@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Defines access rights for fields on the device, though it may be specified at a
 /// higher level than individual fields.
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -48,14 +50,20 @@ impl Default for Access {
 impl Access {
     /// Parse a string into an [`Access`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "read-only" => Some(Self::ReadOnly),
-            "read-write" => Some(Self::ReadWrite),
-            "read-writeOnce" => Some(Self::ReadWriteOnce),
-            "write-only" => Some(Self::WriteOnly),
-            "writeOnce" => Some(Self::WriteOnce),
-            _ => None,
-        }
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`Access::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
+        [
+            Self::ReadOnly,
+            Self::ReadWrite,
+            Self::ReadWriteOnce,
+            Self::WriteOnce,
+            Self::WriteOnly,
+        ]
+        .into_iter()
+        .find(|access| case.eq(access.as_str(), s))
     }
 
     /// Convert this [`Access`] into a static string.

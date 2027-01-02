@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Specifies the side effect following a read operation
 #[cfg_attr(
     feature = "serde",
@@ -28,14 +30,14 @@ impl Default for ReadAction {
 impl ReadAction {
     /// Parse a string into an [`ReadAction`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        use self::ReadAction::*;
-        match s {
-            "clear" => Some(Clear),
-            "set" => Some(Set),
-            "modify" => Some(Modify),
-            "modifyExternal" => Some(ModifyExternal),
-            _ => None,
-        }
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`ReadAction::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
+        [Self::Clear, Self::Set, Self::Modify, Self::ModifyExternal]
+            .into_iter()
+            .find(|action| case.eq(action.as_str(), s))
     }
 
     /// Convert this [`ReadAction`] into a static string.

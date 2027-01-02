@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Describe the manipulation of data written to a register/field.
 /// If not specified, the value written to the field is the value stored in the field
 #[cfg_attr(
@@ -44,19 +46,24 @@ impl Default for ModifiedWriteValues {
 impl ModifiedWriteValues {
     /// Parse a string into an [`ModifiedWriteValues`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        use self::ModifiedWriteValues::*;
-        match s {
-            "oneToClear" => Some(OneToClear),
-            "oneToSet" => Some(OneToSet),
-            "oneToToggle" => Some(OneToToggle),
-            "zeroToClear" => Some(ZeroToClear),
-            "zeroToSet" => Some(ZeroToSet),
-            "zeroToToggle" => Some(ZeroToToggle),
-            "clear" => Some(Clear),
-            "set" => Some(Set),
-            "modify" => Some(Modify),
-            _ => None,
-        }
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`ModifiedWriteValues::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
+        [
+            Self::OneToClear,
+            Self::OneToSet,
+            Self::OneToToggle,
+            Self::ZeroToClear,
+            Self::ZeroToSet,
+            Self::ZeroToToggle,
+            Self::Clear,
+            Self::Set,
+            Self::Modify,
+        ]
+        .into_iter()
+        .find(|values| case.eq(values.as_str(), s))
     }
 
     /// Convert this [`ModifiedWriteValues`] into a static string.

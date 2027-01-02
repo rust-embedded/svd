@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Specify the security privilege to access an address region
 ///
 /// This information is relevant for the programmer as well as the debugger
@@ -28,12 +30,14 @@ impl Default for Protection {
 impl Protection {
     /// Parse a string into an [`Protection`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "s" => Some(Self::Secure),
-            "n" => Some(Self::NonSecure),
-            "p" => Some(Self::Privileged),
-            _ => None,
-        }
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`Protection::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
+        [Self::Secure, Self::NonSecure, Self::Privileged]
+            .into_iter()
+            .find(|protection| case.eq(protection.as_str(), s))
     }
 
     /// Convert this [`Protection`] into a static string.

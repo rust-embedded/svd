@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Register data type
 #[cfg_attr(
     feature = "serde",
@@ -43,25 +45,31 @@ pub enum DataType {
 impl DataType {
     /// Parse a string into an [`DataType`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
-        match s {
-            "uint8_t" => Some(Self::U8),
-            "uint16_t" => Some(Self::U16),
-            "uint32_t" => Some(Self::U32),
-            "uint64_t" => Some(Self::U64),
-            "int8_t" => Some(Self::I8),
-            "int16_t" => Some(Self::I16),
-            "int32_t" => Some(Self::I32),
-            "int64_t" => Some(Self::I64),
-            "uint8_t *" => Some(Self::U8Ptr),
-            "uint16_t *" => Some(Self::U16Ptr),
-            "uint32_t *" => Some(Self::U32Ptr),
-            "uint64_t *" => Some(Self::U64Ptr),
-            "int8_t *" => Some(Self::I8Ptr),
-            "int16_t *" => Some(Self::I16Ptr),
-            "int32_t *" => Some(Self::I32Ptr),
-            "int64_t *" => Some(Self::I64Ptr),
-            _ => None,
-        }
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`DataType::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
+        [
+            Self::U8,
+            Self::U16,
+            Self::U32,
+            Self::U64,
+            Self::I8,
+            Self::I16,
+            Self::I32,
+            Self::I64,
+            Self::U8Ptr,
+            Self::U16Ptr,
+            Self::U32Ptr,
+            Self::U64Ptr,
+            Self::I8Ptr,
+            Self::I16Ptr,
+            Self::I32Ptr,
+            Self::I64Ptr,
+        ]
+        .into_iter()
+        .find(|data_type| case.eq(data_type.as_str(), s))
     }
 
     /// Convert this [`DataType`] into a static string.

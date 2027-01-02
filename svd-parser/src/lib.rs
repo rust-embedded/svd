@@ -80,6 +80,15 @@ impl Config {
         self.ignore_enums = val;
         self
     }
+
+    /// Some vendors use a different case, e.g. `read-writeonce`, so accept it without validation
+    fn case_sensitivity(&self) -> svd::CaseSensitivity {
+        if self.validate_level.is_disabled() {
+            svd::CaseSensitivity::Insensitive
+        } else {
+            svd::CaseSensitivity::Sensitive
+        }
+    }
 }
 
 #[allow(clippy::upper_case_acronyms)]
