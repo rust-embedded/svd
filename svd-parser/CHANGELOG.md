@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+- Allow whitespace around the value of `bitRange`
+
 ## [v0.14.10] - 2026-08-11
 
 - Add `Target` enum to `Config` and make `vendorSystickConfig` only required for ARM.
