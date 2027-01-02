@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 - Allow whitespace around the value of `bitRange`
+- Ignore the case of enum values like `access` if `ValidateLevel` is `Disabled`
 
 ## [v0.14.10] - 2026-08-11
 

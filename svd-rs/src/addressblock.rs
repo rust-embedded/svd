@@ -1,4 +1,4 @@
-use super::{BuildError, Protection, SvdError, ValidateLevel};
+use super::{BuildError, CaseSensitivity, Protection, SvdError, ValidateLevel};
 
 ///  An uniquely mapped address block to a peripheral
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -44,9 +44,14 @@ impl Default for AddressBlockUsage {
 impl AddressBlockUsage {
     /// Parse a string into an [`AddressBlockUsage`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`AddressBlockUsage::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
         [Self::Registers, Self::Buffer, Self::Reserved]
             .into_iter()
-            .find(|usage| usage.as_str() == s)
+            .find(|usage| case.eq(usage.as_str(), s))
     }
 
     /// Convert this [`AddressBlockUsage`] into a static string.

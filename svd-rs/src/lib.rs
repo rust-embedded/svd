@@ -121,6 +121,25 @@ impl ValidateLevel {
     }
 }
 
+/// Whether the case is significant when parsing a string into an enum value
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum CaseSensitivity {
+    /// The case must match exactly.
+    #[default]
+    Sensitive,
+    /// Differences in ASCII case are ignored.
+    Insensitive,
+}
+
+impl CaseSensitivity {
+    fn eq(self, a: &str, b: &str) -> bool {
+        match self {
+            Self::Sensitive => a == b,
+            Self::Insensitive => a.eq_ignore_ascii_case(b),
+        }
+    }
+}
+
 #[cfg(feature = "derive-from")]
 pub mod derive_from;
 #[cfg(feature = "derive-from")]

@@ -1,3 +1,5 @@
+use super::CaseSensitivity;
+
 /// Register data type
 #[cfg_attr(
     feature = "serde",
@@ -43,6 +45,11 @@ pub enum DataType {
 impl DataType {
     /// Parse a string into an [`DataType`] value, returning [`Option::None`] if the string is not valid.
     pub fn parse_str(s: &str) -> Option<Self> {
+        Self::parse_str_with_case(s, CaseSensitivity::Sensitive)
+    }
+
+    /// Like [`DataType::parse_str`], but with configurable [`CaseSensitivity`].
+    pub fn parse_str_with_case(s: &str, case: CaseSensitivity) -> Option<Self> {
         [
             Self::U8,
             Self::U16,
@@ -62,7 +69,7 @@ impl DataType {
             Self::I64Ptr,
         ]
         .into_iter()
-        .find(|data_type| data_type.as_str() == s)
+        .find(|data_type| case.eq(data_type.as_str(), s))
     }
 
     /// Convert this [`DataType`] into a static string.

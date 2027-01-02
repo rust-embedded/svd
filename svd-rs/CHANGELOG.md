@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+- Add `CaseSensitivity` and `parse_str_with_case` to the string enums to optionally ignore the case
+
 ## [v0.14.13] - 2026-08-11
 
 - Bump MSRV to 1.84.0
